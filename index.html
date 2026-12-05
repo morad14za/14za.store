@@ -1,0 +1,379 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#111111">
+
+<title>14ZA | متجر الملابس</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+
+header{background:#191919;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;border-bottom:1px solid #333}
+
+.logo{font-size:30px;font-weight:900;color:#ff7900}
+
+header button,.btn{background:#ff7900;color:#111;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+
+.hero{text-align:center;padding:65px 15px;background:radial-gradient(circle,#492000,#111 70%)}
+
+.hero h1{font-size:40px;margin:10px}
+
+.hero span{color:#ff7900}
+
+.hero p{color:#ccc;line-height:1.8}
+
+.container{max-width:1100px;margin:auto;padding:30px 15px}
+
+.heading{color:#ff7900;font-size:25px}
+
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+.product{background:#1d1d1d;border:1px solid #333;border-radius:14px;overflow:hidden;transition:.3s}
+
+.product:hover{transform:translateY(-5px);border-color:#ff7900}
+
+.product img{width:100%;height:240px;object-fit:cover;background:#292929}
+
+.product-info{padding:15px}
+
+.product h3{margin:5px 0;color:#fff}
+
+.price{color:#ff7900;font-size:21px;font-weight:bold;margin:12px 0}
+
+.product button{width:100%;background:#ff7900;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
+
+.cart{background:#1c1c1c;border:1px solid #444;padding:20px;border-radius:14px;margin-top:30px}
+
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #444;padding:12px 0}
+
+.cart-item button{background:#922;color:white;border:0;padding:7px;border-radius:6px}
+
+.total{color:#ff7900;font-size:23px;font-weight:bold;margin:20px 0}
+
+input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#111;color:white;border:1px solid #444;border-radius:8px;font-size:15px}
+
+.form{background:#1c1c1c;padding:20px;border-radius:14px;margin-top:25px}
+
+.form button{width:100%;padding:15px;background:#ff7900;border:0;border-radius:9px;font-size:17px;font-weight:bold;cursor:pointer}
+
+.note{color:#bbb;font-size:13px;line-height:1.8}
+
+footer{text-align:center;background:#191919;padding:30px;color:#aaa;margin-top:40px}
+
+footer span{color:#ff7900}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">14ZA.</div>
+
+ <button onclick="document.getElementById('cart').scrollIntoView()">🛒 السلة (<span id="count">0</span>)</button>
+
+</header>
+
+<section class="hero">
+
+ <h1>WELCOME TO <span>14ZA</span></h1>
+
+ <h1>WEAR YOUR STYLE 🧡</h1>
+
+ <p>اكتشف أحدث التيشورتات العصرية<br>اختار الستايل ديالك واطلب بسهولة</p>
+
+ <button class="btn" onclick="document.getElementById('shop').scrollIntoView()">تسوق الآن</button>
+
+</section>
+
+<main class="container">
+
+ <section id="shop">
+
+  <h2 class="heading">✦ مجموعة التيشورتات</h2>
+
+  <div class="products" id="products"></div>
+
+ </section>
+
+ <section class="cart" id="cart">
+
+  <h2 class="heading">🛒 سلة المشتريات</h2>
+
+  <div id="cartItems">السلة فارغة حاليا</div>
+
+  <div class="total">المجموع: <span id="total">0</span> DH</div>
+
+ </section>
+
+ <section class="form" id="checkout">
+
+  <h2 class="heading">✦ معلومات التوصيل والطلب</h2>
+
+  <p class="note">عمر المعلومات ديالك باش تأكد الطلب. الأداء نقداً عند استلام السلعة.</p>
+
+  <form id="orderForm">
+
+   <input id="customer" placeholder="الاسم الكامل" required>
+
+   <input id="phone" type="tel" placeholder="رقم الهاتف" required>
+
+   <select id="city" required>
+
+    <option value="">اختار المدينة</option>
+
+    <option>مراكش</option><option>الدار البيضاء</option>
+
+    <option>الرباط</option><option>فاس</option>
+
+    <option>طنجة</option><option>أكادير</option>
+
+    <option>مكناس</option><option>وجدة</option>
+
+    <option>تطوان</option><option>القنيطرة</option>
+
+    <option>مدينة أخرى</option>
+
+   </select>
+
+   <textarea id="address" placeholder="العنوان بالتفصيل والحي" required></textarea>
+
+   <textarea id="extra" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+
+   <button type="submit">تأكيد الطلب 🧡</button>
+
+  </form>
+
+  <p class="note">الدفع عند الاستلام | سيتم إرسال الطلب إلى المتجر عبر واتساب للتأكيد.</p>
+
+ </section>
+
+</main>
+
+<footer>
+
+ <h2><span>14ZA.</span></h2>
+
+ <p>شكراً لثقتكم في متجرنا 🧡</p>
+
+ <p>© 2026 14ZA Store</p>
+
+</footer>
+
+<script>
+
+const products=[
+
+ {id:1,name:"14ZA BLACK",price:149,color:"أسود",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+
+ {id:2,name:"14ZA STREET",price:169,color:"أبيض",image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600"},
+
+ {id:3,name:"14ZA ORANGE",price:159,color:"برتقالي",image:"https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600"},
+
+ {id:4,name:"14ZA OVERSIZE",price:179,color:"أسود",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"}
+
+];
+
+let cart=[];
+
+function showProducts(){
+
+ document.getElementById("products").innerHTML=products.map(p=>`
+
+ <div class="product">
+
+  <img src="${p.image}" alt="${p.name}" loading="lazy">
+
+  <div class="product-info">
+
+   <h3>${p.name}</h3>
+
+   <p>اللون: ${p.color}</p>
+
+   <div class="price">${p.price} DH</div>
+
+   <button onclick="addToCart(${p.id})">أضف إلى السلة +</button>
+
+  </div>
+
+ </div>`).join("");
+
+}
+
+function addToCart(id){
+
+ let p=products.find(x=>x.id===id);
+
+ let item=cart.find(x=>x.id===id);
+
+ if(item)item.qty++;
+
+ else cart.push({...p,qty:1,size:"L"});
+
+ showCart();
+
+ alert("تمت إضافة المنتج للسلة 🧡");
+
+}
+
+function changeQty(id,amount){
+
+ let item=cart.find(x=>x.id===id);
+
+ if(!item)return;
+
+ item.qty+=amount;
+
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+
+ showCart();
+
+}
+
+function setSize(id,size){
+
+ let item=cart.find(x=>x.id===id);
+
+ if(item)item.size=size;
+
+}
+
+function showCart(){
+
+ let box=document.getElementById("cartItems");
+
+ let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+
+ document.getElementById("total").textContent=total;
+
+ document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+
+ if(cart.length===0){
+
+  box.textContent="السلة فارغة حاليا";
+
+  return;
+
+ }
+
+ box.innerHTML=cart.map(p=>`
+
+ <div class="cart-item">
+
+  <div>
+
+   <strong>${p.name}</strong><br>
+
+   <small>${p.price} DH × ${p.qty}</small><br>
+
+   <label>المقاس:</label>
+
+   <select onchange="setSize(${p.id},this.value)">
+
+    ${["S","M","L","XL","XXL"].map(s=>`<option ${p.size===s?"selected":""}>${s}</option>`).join("")}
+
+   </select>
+
+  </div>
+
+  <div>
+
+   <button onclick="changeQty(${p.id},1)">+</button>
+
+   <button onclick="changeQty(${p.id},-1)">−</button>
+
+  </div>
+
+ </div>`).join("");
+
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ if(cart.length===0){
+
+  alert("السلة فارغة! اختار شي تيشورت أولا.");
+
+  return;
+
+ }
+
+ const customer=document.getElementById("customer").value.trim();
+
+ const phone=document.getElementById("phone").value.trim();
+
+ const city=document.getElementById("city").value;
+
+ const address=document.getElementById("address").value.trim();
+
+ const extra=document.getElementById("extra").value.trim();
+
+ if(!customer||!phone||!city||!address)return;
+
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+
+ let message=
+
+ "طلب جديد من متجر 14ZA%0A"+
+
+ "--------------------%0A"+
+
+ "الاسم: "+customer+"%0A"+
+
+ "الهاتف: "+phone+"%0A"+
+
+ "المدينة: "+city+"%0A"+
+
+ "العنوان: "+address+"%0A"+
+
+ "--------------------%0A"+
+
+ "المنتجات:%0A";
+
+ cart.forEach(p=>{
+
+  message+=p.name+" | المقاس: "+p.size+
+
+  " | العدد: "+p.qty+" | الثمن: "+p.price*p.qty+" DH%0A";
+
+ });
+
+ message+="--------------------%0A"+
+
+ "المجموع: "+total+" DH%0A"+
+
+ "طريقة الأداء: الدفع عند الاستلام%0A"+
+
+ "ملاحظات: "+extra;
+
+ const whatsapp="https://wa.me/212601222336?text="+message;
+
+ window.open(whatsapp,"_blank");
+
+});
+
+showProducts();
+
+showCart();
+
+</script>
+
+</body>
+
+</html>
